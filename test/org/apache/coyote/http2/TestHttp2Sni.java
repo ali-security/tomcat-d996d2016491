@@ -53,6 +53,16 @@ public class TestHttp2Sni extends Http2TestBase {
     }
 
 
+    /*
+     * CVE-2026-32990: Host names are case insensitive so this is a request for
+     * the virtual host [foobar] and must be rejected in the same way.
+     */
+    @Test
+    public void testAuthorityWithDifferentSslHostConfigUpperCase() throws Exception {
+        doTestAuthority("FOOBAR", true, false);
+    }
+
+
     @Test
     public void testAuthorityWithDifferentSslHostConfigStrictSniDisabled() throws Exception {
         doTestAuthority("foobar", false, true);
